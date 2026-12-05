@@ -42,11 +42,21 @@
 \counterwithin{figure}{chapter}
 \counterwithin{table}{chapter}
 \usepackage{titlesec}
+
 \titleformat{\chapter}[hang]
   {\normalfont\bfseries\Large}{\thechapter.}{0.7em}{}
+
+\titleformat{\section}
+  {\normalfont\bfseries\large}{\thesection}{0.7em}{}
+
+\titleformat{\subsection}
+  {\normalfont\bfseries\normalsize}{\thesubsection}{0.7em}{}
+
+% Espacement avant et après les titres
 \titlespacing*{\chapter}{0pt}{0pt}{18pt}
-\titleformat{\section}{\normalfont\bfseries\large}{\thesection}{0.7em}{}
-\titleformat{\subsection}{\normalfont\bfseries\normalsize}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{18pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+
 \usepackage[hidelinks]{hyperref}
 
 % --- Pagination : bas à droite, chiffres arabes dans le corps du mémoire ---
@@ -81,6 +91,9 @@
   \chapter*{ANNEXE #1 -- #2}
   \addcontentsline{toc}{chapter}{Annexe #1 -- #2}
 }
+
+% modification du titre de la table des matières:
+\renewcommand{\contentsname}{Sommaire}
 
 \begin{document}
 
@@ -126,7 +139,6 @@
 \chapter*{Remerciements}
 % Ne pas rédiger ici dans la trame.
 
-\chapter*{Sommaire}
 \tableofcontents
 
 % =====================================================================
@@ -136,158 +148,367 @@
 \pagenumbering{arabic}
 \setcounter{page}{1}
 
+% =====================================================================
+% INTRODUCTION
+% =====================================================================
+
 \chapter*{Introduction}
 \addcontentsline{toc}{chapter}{Introduction}
-% Situation d'appel / observations à l'origine du questionnement
+
 \section*{Situation d'appel}
 \addcontentsline{toc}{section}{Situation d'appel}
+% Présentation de la situation à l'origine du questionnement.
+% Observations relatives à la distance corporelle, à la communication
+% non verbale et à la rencontre thérapeutique.
 
-% Présentation du thème et intérêt pour la psychomotricité
 \section*{Choix et délimitation du thème}
 \addcontentsline{toc}{section}{Choix et délimitation du thème}
+% Présentation du thème retenu et de son intérêt pour la psychomotricité.
+% Délimitation du sujet : adultes ayant un parcours migratoire,
+% relation thérapeutique et ajustement proxémique.
 
-% Question de départ, phase exploratoire et évolution du questionnement
 \section*{Question de départ et phase exploratoire}
 \addcontentsline{toc}{section}{Question de départ et phase exploratoire}
+% Formulation de la question de départ.
+% Premières recherches bibliographiques.
+% Présentation des entretiens exploratoires éventuels.
+% Évolution du questionnement à partir des lectures et des échanges.
 
-% Formulation provisoire à valider après exploration bibliographique et terrain
 \section*{Problématique de recherche}
 \addcontentsline{toc}{section}{Problématique de recherche}
-\noteEtudiante{Question de travail possible : Comment les différences de normes culturelles et les modalités de communication non verbale influencent-elles l'ajustement proxémique du psychomotricien dans la relation thérapeutique avec des patients adultes ayant un parcours migratoire ?}
+% Présentation du cheminement ayant conduit à la problématique.
+% Formulation de la question de recherche définitive.
 
 \section*{Objectifs de la recherche}
 \addcontentsline{toc}{section}{Objectifs de la recherche}
-
-\section*{Hypothèses ou pistes de recherche (selon la démarche retenue)}
-\addcontentsline{toc}{section}{Hypothèses ou pistes de recherche}
+% Présentation de l'objectif principal et des objectifs secondaires.
 
 \section*{Annonce du plan}
 \addcontentsline{toc}{section}{Annonce du plan}
 
+
 % =====================================================================
 % PARTIE I - CADRE THEORIQUE
 % =====================================================================
+
 \chapter{Cadre théorique}
 
 \section{Culture, normes culturelles et parcours migratoire à l'âge adulte}
+
 \subsection{Définir la culture et les normes culturelles}
+
+La culture peut être définie de plusieurs manières selon les disciplines.
+
+D'un point de vue anthropologique, la culture désigne l'ensemble des caractéristiques propres à
+un groupe humain, notamment ses pratiques, ses croyances, ses comportements et ses modes
+d'organisation. L'anthropologie étudie ces différentes dimensions afin de comprendre les
+ressemblances et les différences entre les sociétés humaines \parencite{mercier2026cultural}.
+
+D'un point de vue sociologique, la culture est envisagée à travers son rôle dans l'organisation
+de la vie collective. Elle constitue un ensemble de connaissances, de valeurs et de normes
+partagées qui structurent les relations sociales et orientent les interactions entre les
+individus. La sociologie s'intéresse également aux mécanismes par lesquels ces références
+communes se construisent, se transmettent et évoluent au sein de la société
+\parencite{patterson2014making}.
+
+D'un point de vue psychologique, la culture est étudiée à travers son influence sur les processus
+individuels. Elle participe notamment à la formation des représentations, des perceptions et des
+comportements. Cette approche souligne également que les influences culturelles ne sont pas
+uniformes : elles varient selon les expériences personnelles et les contextes dans lesquels
+évoluent les individus \parencite{brady2018expanding}.
+
+À partir de ces différentes approches, la culture peut être définie comme un ensemble de
+références, de pratiques et de représentations propres à un groupe humain, qui participent à
+l'organisation de la vie collective et influencent les façons de penser, de percevoir et d'agir
+des individus. Elle constitue un cadre de référence qui se construit et se transmet socialement,
+tout en évoluant au fil du temps et des expériences individuelles.
 
 
 
 \subsection{Diversité des trajectoires migratoires et expériences de migration}
-\subsection{Acculturation, identité et appartenances multiples}
-\subsection{Éviter les généralisations et l'essentialisation des cultures}
+
+% TODO définir le migrant 
+
+Les trajectoires migratoires sont l'ensemble des étapes qu'un individu
+parcourt entre son pays d'origine et son pays d'installation. 
+Elles ne se limitent pas au déplacement géographique entre un pays d'origine et un pays d'accueil,
+mais prend également en compte les conditions du départ, la procédure
+d'installation, ainsi que l'évolution du parcours de vie après l'arrivée, 
+dépendant en partie de l'accueil dans la société.
+
+Il n'existe pas une trajectoire migratoire unique. Les parcours diffèrent selon les individus,
+leurs origines, leur histoire personnelle et les circonstances de leur migration. De nombreux
+facteurs peuvent ainsi influencer ces trajectoires, tels que
+la situation familiale, le contexte socio-économique, le niveau de qualification ou encore les
+conditions politiques du pays d'origine et du pays d'accueil. Les causes des migrations ont des origines
+variées : pour des raisons professionnelles, pour des études, pour rejoindre leur famille ou fuir des conflits,
+des persécutions ou des situations d'insécurité. Ces différentes motivations peuvent également
+se combiner au cours d'un même parcours.
+
+En France, les trajectoires migratoires se sont diversifiées au fil du temps, en fonction des
+évolutions économiques, politiques et sociales. 
+
+Par exemple, une partie importante de l'immigration du XXe siècle était liée aux besoins de main-d'œuvre. Ces
+migrations concernaient principalement des personnes venues travailler en France, parfois avec
+l'intention initiale de retourner dans leur pays d'origine. Cependant, avec le temps, une partie de
+ces personnes s'est installée durablement sur le territoire français favorisant d'autres formes de 
+migration liée au rapprochement des familles.
+
+% source INSEE??
+
+% TODO ajouter un paragraphe sur les migrations de guerre
+
+% parler des difficultés type discriminations, accès aux ressources, etc (Simon et al., 2015 ??).
+
+% parler rapidement des décendants => Attention ce n'est pas la cible du mémoire donc ne pas s'étaler
+
+Dans le cadre de ce mémoire, cette approche permet de rappeler que Le pays d'origine ne suffit 
+pas à caractériser leur parcours ou leur rapport aux
+autres. La durée de résidence en France, les conditions de migration, les expériences personnelles
+et les transmissions familiales constituent également des éléments à prendre en considération pour
+comprendre la diversité des situations rencontrées dans la relation thérapeutique.
+
+\subsection{Étude des normes culturelles françaises avec celles d'autres sociétés}
+
+% TODO : trouver des sources
+
+L'intégration dans la société française peut confronter les personnes migrantes à des normes
+culturelles qui ne correspondent pas à celles de leur pays d'origine. 
+
+Ces différences concernent les relations sociales,
+les rapports entre les femmes et les hommes, la place de la religion dans l'espace public, ou encore
+les manières de communiquer et d'exprimer ses émotions. Elles peuvent compliquer l'adaptation à la 
+société française. 
+
+À ces différences peuvent s'ajouter d'autres difficultés, telles que la maîtrise de la langue
+française, la compréhension des démarches administratives, l'accès à l'emploi et au logement ou
+encore les situations de discrimination. 
+
+Ces différents éléments peuvent rendre les interactions
+avec la société plus complexes et limiter le sentiment d'appartenance. Il est
+important de rappeler que les normes françaises ne sont pas identiques pour l'ensemble de
+la population et que les personnes migrantes ne rencontrent pas toutes les mêmes difficultés
+d'intégration.
+
+\subsection{Acculturation}
+
+% définition interculturel transculturalité et multi culturalité + 
+
 \subsection{Représentations du corps, de l'intimité et du soin selon les contextes}
 
+% définir 
+
+% \subsection{Éviter les généralisations et l'essentialisation des cultures} ?
+
+
 \section{La relation thérapeutique en psychomotricité auprès de l'adulte}
+
 \subsection{Cadre et spécificités du soin psychomoteur chez l'adulte}
+
 \subsection{Corps, vécu corporel et engagement dans la relation}
+
 \subsection{Le toucher thérapeutique, le regard et l'exposition du corps}
+
 \subsection{Alliance thérapeutique, confiance et sécurité relationnelle}
+
 \subsection{La place du psychomotricien : posture professionnelle et réflexivité}
 
-\section{Communication non verbale et proxémie dans la rencontre interculturelle}
+
+\section{Communication non verbale et proxémie dans la rencontre thérapeutique}
+
 \subsection{Définition et composantes de la communication non verbale}
+
 \subsection{La proxémie : distances interpersonnelles et organisation de l'espace}
+
 \subsection{Distance, orientation corporelle, regard, gestes et toucher}
+
 \subsection{Normes culturelles, variations individuelles et perception de la distance}
+
 \subsection{Lorsque la langue limite la communication verbale}
+
 \subsection{Les malentendus possibles et leurs effets sur la relation de soin}
 
+
 \section{L'ajustement du psychomotricien dans la relation thérapeutique}
+
 \subsection{Repérer les besoins, limites et préférences de la personne}
+
 \subsection{Ajuster la distance corporelle et la manière d'entrer en relation}
+
 \subsection{S'appuyer sur la communication non verbale sans surinterpréter}
+
 \subsection{Consentement, intimité, respect et sécurité du patient}
+
 \subsection{Trouver un équilibre entre adaptation et maintien du cadre thérapeutique}
 
+
 \section{Synthèse du cadre théorique}
-% Synthèse des concepts et articulation avec la problématique.
+
+\subsection{Mise en relation des concepts abordés}
+
+\subsection{Apports et limites des connaissances théoriques au regard de la problématique}
+
+\subsection{Émergence de pistes de recherche et de questionnements}
+
 
 % =====================================================================
-% PARTIE II - METHODOLOGIE / OUTIL DE RECHERCHE
-% A adapter à la méthode effectivement retenue et validée.
+% PARTIE II - METHODOLOGIE ET CONSTRUCTION DE L'OUTIL
 % =====================================================================
-\chapter{Méthodologie}
 
-\section{Choix de la démarche de recherche}
-\subsection{Démarche inductive ou hypothético-déductive}
+\chapter{Méthodologie et construction de l'outil de recherche}
+
+\section{Choix de la démarche méthodologique}
+
+\subsection{Présentation de la démarche inductive}
+
 \subsection{Justification du choix méthodologique au regard de la problématique}
 
+\subsection{Positionnement du chercheur et posture réflexive}
+
+
 \section{Population ciblée}
-\subsection{Définition de la population : patients adultes ayant un parcours migratoire}
+
+\subsection{Présentation et justification de la population retenue}
+
 \subsection{Critères d'inclusion}
+
 \subsection{Critères de non-inclusion ou d'exclusion}
+
 \subsection{Modalités de recrutement et contexte de rencontre}
+
 \subsection{Précautions concernant la diversité des parcours et des références culturelles}
 
-\section{Outil de recueil des données}
+
+\section{Construction de l'outil de recueil des données}
+
 \subsection{Présentation de l'outil retenu : entretiens, questionnaire ou autre}
+
+\subsection{Justification du choix de l'outil au regard de la problématique}
+
 \subsection{Construction de l'outil à partir du cadre théorique}
-\subsection{Axes explorés : proxémie, communication non verbale, adaptation du soin}
-\subsection{Consignes de passation et déroulement}
-\subsection{Modalités de recueil, de retranscription et de conservation des données}
+
+\subsection{Axes explorés et formulation des questions}
+
+\subsection{Modalités de passation et de recueil des données}
+
 
 \section{Déroulement de la recherche}
+
 \subsection{Présentation du terrain et des conditions de réalisation}
+
 \subsection{Étapes de la procédure}
-\subsection{Place du chercheur et réflexivité}
+
+\subsection{Modalités de retranscription et de conservation des données}
+
 
 \section{Considérations éthiques et réglementaires}
+
 \subsection{Information des participants et consentement éclairé}
+
 \subsection{Anonymisation et confidentialité des données}
+
 \subsection{Respect du secret professionnel et protection des données}
+
 \subsection{Limites et précautions éthiques de la démarche}
 
+
 \section{Méthode d'analyse des données}
-\subsection{Choix de la méthode d'analyse}
-\subsection{Catégorisation ou grille d'analyse}
-\subsection{Mise en lien avec les concepts du cadre théorique}
+
+\subsection{Présentation de la méthode d'analyse retenue}
+
+\subsection{Analyse thématique et identification des éléments récurrents}
+
+\subsection{Construction progressive des catégories d'analyse}
+
+\subsection{Mise en perspective des éléments recueillis avec le cadre théorique}
+
 
 % =====================================================================
-% PARTIE III - RESULTATS (si l'outil est administré)
-% Si l'outil n'est pas administré, remplacer cette partie par la présentation
-% argumentée de l'outil/protocole proposé, conformément au guide.
+% PARTIE III - RESULTATS
+% Uniquement si l'outil de recherche est administré.
 % =====================================================================
+
 \chapter{Résultats}
 
+\section{Présentation de la population interrogée}
+
 \section{Présentation descriptive des données recueillies}
-\section{Résultats relatifs aux représentations de la distance et de l'espace}
+
+\section{Résultats relatifs à la perception de la distance et de l'espace dans la relation thérapeutique}
+
 \section{Résultats relatifs à la communication non verbale}
-\section{Résultats relatifs aux ajustements rapportés ou observés}
+
+\section{Résultats relatifs aux expériences de la relation de soin et aux ajustements perçus}
+
 \section{Synthèse des principaux résultats}
+
 
 % =====================================================================
 % PARTIE IV - DISCUSSION
 % =====================================================================
+
 \chapter{Discussion}
 
 \section{Mise en perspective des résultats avec le cadre théorique}
-\subsection{Différences de normes culturelles et singularité des parcours}
-\subsection{Proxémie et construction de la relation thérapeutique}
-\subsection{Communication non verbale et compréhension mutuelle}
-\subsection{Ajustements du psychomotricien et maintien du cadre de soin}
 
-\section{Discussion des hypothèses ou pistes de recherche}
-\section{Apports pour la pratique psychomotrice auprès d'adultes ayant un parcours migratoire}
+\subsection{Perception de la distance corporelle et singularité des parcours individuels}
+
+\subsection{Proxémie et construction de la relation thérapeutique}
+
+\subsection{Communication non verbale et compréhension mutuelle}
+
+\subsection{Ajustement de la posture professionnelle et maintien du cadre de soin}
+
+
+\section{Analyse des pistes de recherche émergentes}
+
+\subsection{Convergences et divergences entre les données recueillies et la littérature}
+
+\subsection{Questionnements soulevés par les résultats}
+
+\subsection{Pistes de compréhension et hypothèses émergentes}
+
+
+\section{Apports pour la pratique psychomotrice}
+
+\subsection{Prise en compte de la singularité des personnes accompagnées}
+
+\subsection{Adaptation de la posture et de la communication du psychomotricien}
+
+\subsection{Enjeux de la rencontre thérapeutique dans un contexte interculturel}
+
+
 \section{Limites de la recherche}
+
 \subsection{Limites liées à la population et au recrutement}
+
 \subsection{Limites liées à l'outil et au recueil des données}
+
 \subsection{Biais possibles et positionnement du chercheur}
 
+\subsection{Limites des connaissances théoriques disponibles}
+
+
 \section{Perspectives et pistes d'approfondissement}
+
 
 % =====================================================================
 % CONCLUSION
 % =====================================================================
+
 \chapter*{Conclusion}
 \addcontentsline{toc}{chapter}{Conclusion}
-% Synthèse du cheminement, réponse nuancée à la problématique,
-% apports professionnels et ouverture.
+% Synthèse du cheminement de recherche.
+% Rappel des principaux enseignements théoriques et méthodologiques.
+% Éléments de réponse à la problématique.
+% Limites du travail.
+% Ouvertures et perspectives pour la pratique psychomotrice.
+
 
 % =====================================================================
-% ELEMENTS NON PAGINES SELON LE GUIDE
+% ELEMENTS NON PAGINES
 % =====================================================================
+
 \clearpage
 \pagestyle{empty}
 \pagenumbering{gobble}
@@ -298,15 +519,18 @@
 
 \chapter*{Glossaire}
 \addcontentsline{toc}{chapter}{Glossaire}
+
 \begin{description}
-  \item[CNV] \aCompleter
-  \item[Proxémie] \aCompleter
-  \item[Autre sigle ou notion] \aCompleter
+    \item[CNV] \aCompleter
+    \item[Proxémie] \aCompleter
+    \item[Autre sigle ou notion] \aCompleter
 \end{description}
 
+
 % =====================================================================
-% ANNEXES - intitulés en chiffres romains ; pages sans pagination
+% ANNEXES
 % =====================================================================
+
 \clearpage
 \annexe{I}{Document d'information et formulaire de consentement}
 \aCompleter
@@ -322,6 +546,7 @@
 \clearpage
 \annexe{IV}{Documents complémentaires}
 \aCompleter
+
 
 % =====================================================================
 % QUATRIEME DE COUVERTURE - résumé FR/EN et mots-clés

@@ -1,0 +1,355 @@
+% =====================================================================
+% TEMPLATE DE MEMOIRE EN PSYCHOMOTRICITE - IFMR
+% Compilation : XeLaTeX (ou LuaLaTeX)
+% Police : Arial 11 si installée ; sinon Times New Roman ; sinon TeX Gyre Termes.
+% Bibliographie : Biber + biblatex-apa (APA 7e édition).
+% =====================================================================
+
+\documentclass[11pt,a4paper,twoside,openright]{report}
+
+% --- Langue et encodage ---
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{french}
+\setotherlanguage{english}
+
+% --- Police : priorité aux polices demandées dans le guide IFMR ---
+\IfFontExistsTF{Arial}{
+  \setmainfont{Arial}
+}{
+  \IfFontExistsTF{Times New Roman}{
+    \setmainfont{Times New Roman}
+  }{
+    \setmainfont{TeX Gyre Termes} % police de secours si les précédentes sont absentes
+  }
+}
+
+% --- Mise en page conforme au guide ---
+\usepackage[a4paper,top=2cm,bottom=2cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{ragged2e}
+\AtBeginDocument{\justifying}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+
+% --- Titres, tableaux, figures et liens ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{caption}
+\usepackage{chngcntr}
+\counterwithin{figure}{chapter}
+\counterwithin{table}{chapter}
+\usepackage{titlesec}
+\titleformat{\chapter}[hang]
+  {\normalfont\bfseries\Large}{\thechapter.}{0.7em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}{\normalfont\bfseries\large}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalfont\bfseries\normalsize}{\thesubsection}{0.7em}{}
+\usepackage[hidelinks]{hyperref}
+
+% --- Pagination : bas à droite, chiffres arabes dans le corps du mémoire ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[RO,LE]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[RO,LE]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+% --- Bibliographie APA 7 ---
+\usepackage[
+  backend=biber,
+  style=apa,
+  sorting=nyt,
+  sortcites=true,
+  language=french
+]{biblatex}
+\DeclareLanguageMapping{french}{french-apa}
+\addbibresource{references.bib}
+
+% --- Commandes pratiques ---
+\newcommand{\aCompleter}{\textit{[À compléter]}}
+\newcommand{\noteEtudiante}[1]{\textit{[Note de travail : #1]}}
+\newcommand{\annexe}[2]{%
+  \chapter*{ANNEXE #1 -- #2}
+  \addcontentsline{toc}{chapter}{Annexe #1 -- #2}
+}
+
+\begin{document}
+
+% =====================================================================
+% PAGE DE GARDE - modèle inspiré de l'annexe I du guide IFMR
+% Non paginée.
+% =====================================================================
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+  \vspace*{1.5cm}
+
+  {\Large Formation en Psychomotricité\par}
+  \vspace{0.5cm}
+  {\large Groupe Hospitalier de la Région de Mulhouse et Sud-Alsace\par}
+
+  \vspace{3cm}
+
+  {\LARGE\bfseries L'ajustement proxémique du psychomotricien dans la relation thérapeutique avec des adultes ayant un parcours migratoire\par}
+  \vspace{0.8cm}
+  {\large\itshape Influence des différences de normes culturelles et de la communication non verbale\par}
+
+  \vfill
+
+  {\large Mémoire présenté par : \aCompleter\par}
+  \vspace{0.5cm}
+  en vue de l'obtention du Diplôme d'État de Psychomotricien
+
+  \vspace{1.2cm}
+  \begin{flushleft}
+    Référent de mémoire : \aCompleter\\[0.4cm]
+    Co-référent de mémoire : \aCompleter
+  \end{flushleft}
+
+  \vfill
+  {\large Session : \aCompleter\par}
+\end{titlepage}
+
+% =====================================================================
+% PAGES LIMINAIRES - non paginées selon le guide
+% =====================================================================
+\pagenumbering{gobble}
+\chapter*{Remerciements}
+% Ne pas rédiger ici dans la trame.
+
+\chapter*{Sommaire}
+\tableofcontents
+
+% =====================================================================
+% CORPS DU MEMOIRE - pagination arabe à partir de l'introduction
+% =====================================================================
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\chapter*{Introduction}
+\addcontentsline{toc}{chapter}{Introduction}
+% Situation d'appel / observations à l'origine du questionnement
+\section*{Situation d'appel}
+\addcontentsline{toc}{section}{Situation d'appel}
+
+% Présentation du thème et intérêt pour la psychomotricité
+\section*{Choix et délimitation du thème}
+\addcontentsline{toc}{section}{Choix et délimitation du thème}
+
+% Question de départ, phase exploratoire et évolution du questionnement
+\section*{Question de départ et phase exploratoire}
+\addcontentsline{toc}{section}{Question de départ et phase exploratoire}
+
+% Formulation provisoire à valider après exploration bibliographique et terrain
+\section*{Problématique de recherche}
+\addcontentsline{toc}{section}{Problématique de recherche}
+\noteEtudiante{Question de travail possible : Comment les différences de normes culturelles et les modalités de communication non verbale influencent-elles l'ajustement proxémique du psychomotricien dans la relation thérapeutique avec des patients adultes ayant un parcours migratoire ?}
+
+\section*{Objectifs de la recherche}
+\addcontentsline{toc}{section}{Objectifs de la recherche}
+
+\section*{Hypothèses ou pistes de recherche (selon la démarche retenue)}
+\addcontentsline{toc}{section}{Hypothèses ou pistes de recherche}
+
+\section*{Annonce du plan}
+\addcontentsline{toc}{section}{Annonce du plan}
+
+% =====================================================================
+% PARTIE I - CADRE THEORIQUE
+% =====================================================================
+\chapter{Cadre théorique}
+
+\section{Culture, normes culturelles et parcours migratoire à l'âge adulte}
+\subsection{Définir la culture et les normes culturelles}
+
+
+
+\subsection{Diversité des trajectoires migratoires et expériences de migration}
+\subsection{Acculturation, identité et appartenances multiples}
+\subsection{Éviter les généralisations et l'essentialisation des cultures}
+\subsection{Représentations du corps, de l'intimité et du soin selon les contextes}
+
+\section{La relation thérapeutique en psychomotricité auprès de l'adulte}
+\subsection{Cadre et spécificités du soin psychomoteur chez l'adulte}
+\subsection{Corps, vécu corporel et engagement dans la relation}
+\subsection{Le toucher thérapeutique, le regard et l'exposition du corps}
+\subsection{Alliance thérapeutique, confiance et sécurité relationnelle}
+\subsection{La place du psychomotricien : posture professionnelle et réflexivité}
+
+\section{Communication non verbale et proxémie dans la rencontre interculturelle}
+\subsection{Définition et composantes de la communication non verbale}
+\subsection{La proxémie : distances interpersonnelles et organisation de l'espace}
+\subsection{Distance, orientation corporelle, regard, gestes et toucher}
+\subsection{Normes culturelles, variations individuelles et perception de la distance}
+\subsection{Lorsque la langue limite la communication verbale}
+\subsection{Les malentendus possibles et leurs effets sur la relation de soin}
+
+\section{L'ajustement du psychomotricien dans la relation thérapeutique}
+\subsection{Repérer les besoins, limites et préférences de la personne}
+\subsection{Ajuster la distance corporelle et la manière d'entrer en relation}
+\subsection{S'appuyer sur la communication non verbale sans surinterpréter}
+\subsection{Consentement, intimité, respect et sécurité du patient}
+\subsection{Trouver un équilibre entre adaptation et maintien du cadre thérapeutique}
+
+\section{Synthèse du cadre théorique}
+% Synthèse des concepts et articulation avec la problématique.
+
+% =====================================================================
+% PARTIE II - METHODOLOGIE / OUTIL DE RECHERCHE
+% A adapter à la méthode effectivement retenue et validée.
+% =====================================================================
+\chapter{Méthodologie}
+
+\section{Choix de la démarche de recherche}
+\subsection{Démarche inductive ou hypothético-déductive}
+\subsection{Justification du choix méthodologique au regard de la problématique}
+
+\section{Population ciblée}
+\subsection{Définition de la population : patients adultes ayant un parcours migratoire}
+\subsection{Critères d'inclusion}
+\subsection{Critères de non-inclusion ou d'exclusion}
+\subsection{Modalités de recrutement et contexte de rencontre}
+\subsection{Précautions concernant la diversité des parcours et des références culturelles}
+
+\section{Outil de recueil des données}
+\subsection{Présentation de l'outil retenu : entretiens, questionnaire ou autre}
+\subsection{Construction de l'outil à partir du cadre théorique}
+\subsection{Axes explorés : proxémie, communication non verbale, adaptation du soin}
+\subsection{Consignes de passation et déroulement}
+\subsection{Modalités de recueil, de retranscription et de conservation des données}
+
+\section{Déroulement de la recherche}
+\subsection{Présentation du terrain et des conditions de réalisation}
+\subsection{Étapes de la procédure}
+\subsection{Place du chercheur et réflexivité}
+
+\section{Considérations éthiques et réglementaires}
+\subsection{Information des participants et consentement éclairé}
+\subsection{Anonymisation et confidentialité des données}
+\subsection{Respect du secret professionnel et protection des données}
+\subsection{Limites et précautions éthiques de la démarche}
+
+\section{Méthode d'analyse des données}
+\subsection{Choix de la méthode d'analyse}
+\subsection{Catégorisation ou grille d'analyse}
+\subsection{Mise en lien avec les concepts du cadre théorique}
+
+% =====================================================================
+% PARTIE III - RESULTATS (si l'outil est administré)
+% Si l'outil n'est pas administré, remplacer cette partie par la présentation
+% argumentée de l'outil/protocole proposé, conformément au guide.
+% =====================================================================
+\chapter{Résultats}
+
+\section{Présentation descriptive des données recueillies}
+\section{Résultats relatifs aux représentations de la distance et de l'espace}
+\section{Résultats relatifs à la communication non verbale}
+\section{Résultats relatifs aux ajustements rapportés ou observés}
+\section{Synthèse des principaux résultats}
+
+% =====================================================================
+% PARTIE IV - DISCUSSION
+% =====================================================================
+\chapter{Discussion}
+
+\section{Mise en perspective des résultats avec le cadre théorique}
+\subsection{Différences de normes culturelles et singularité des parcours}
+\subsection{Proxémie et construction de la relation thérapeutique}
+\subsection{Communication non verbale et compréhension mutuelle}
+\subsection{Ajustements du psychomotricien et maintien du cadre de soin}
+
+\section{Discussion des hypothèses ou pistes de recherche}
+\section{Apports pour la pratique psychomotrice auprès d'adultes ayant un parcours migratoire}
+\section{Limites de la recherche}
+\subsection{Limites liées à la population et au recrutement}
+\subsection{Limites liées à l'outil et au recueil des données}
+\subsection{Biais possibles et positionnement du chercheur}
+
+\section{Perspectives et pistes d'approfondissement}
+
+% =====================================================================
+% CONCLUSION
+% =====================================================================
+\chapter*{Conclusion}
+\addcontentsline{toc}{chapter}{Conclusion}
+% Synthèse du cheminement, réponse nuancée à la problématique,
+% apports professionnels et ouverture.
+
+% =====================================================================
+% ELEMENTS NON PAGINES SELON LE GUIDE
+% =====================================================================
+\clearpage
+\pagestyle{empty}
+\pagenumbering{gobble}
+
+\chapter*{Bibliographie}
+\addcontentsline{toc}{chapter}{Bibliographie}
+\printbibliography[heading=none]
+
+\chapter*{Glossaire}
+\addcontentsline{toc}{chapter}{Glossaire}
+\begin{description}
+  \item[CNV] \aCompleter
+  \item[Proxémie] \aCompleter
+  \item[Autre sigle ou notion] \aCompleter
+\end{description}
+
+% =====================================================================
+% ANNEXES - intitulés en chiffres romains ; pages sans pagination
+% =====================================================================
+\clearpage
+\annexe{I}{Document d'information et formulaire de consentement}
+\aCompleter
+
+\clearpage
+\annexe{II}{Guide d'entretien ou questionnaire}
+\aCompleter
+
+\clearpage
+\annexe{III}{Grille d'analyse ou grille d'observation}
+\aCompleter
+
+\clearpage
+\annexe{IV}{Documents complémentaires}
+\aCompleter
+
+% =====================================================================
+% QUATRIEME DE COUVERTURE - résumé FR/EN et mots-clés
+% Résumé de 90 à 100 mots maximum selon le guide ; 5 mots-clés maximum.
+% =====================================================================
+\clearpage
+\thispagestyle{empty}
+\chapter*{Résumé}
+\noindent\fbox{%
+  \parbox{0.92\textwidth}{\vspace{0.3cm}
+  \textbf{Résumé en français (90 à 100 mots maximum)}\\[0.3cm]
+  \aCompleter
+  \vspace{0.3cm}}}
+
+\vspace{0.5cm}
+\noindent\textbf{Mots-clés :} \aCompleter
+
+\vspace{1cm}
+\begin{english}
+\chapter*{Abstract}
+\noindent\fbox{%
+  \parbox{0.92\textwidth}{\vspace{0.3cm}
+  \textbf{Abstract (90 to 100 words maximum)}\\[0.3cm]
+  \aCompleter
+  \vspace{0.3cm}}}
+
+\vspace{0.5cm}
+\noindent\textbf{Keywords:} \aCompleter
+\end{english}
+
+\end{document}

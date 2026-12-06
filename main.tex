@@ -5,7 +5,7 @@
 % Bibliographie : Biber + biblatex-apa (APA 7e édition).
 % =====================================================================
 
-\documentclass[11pt,a4paper,twoside,openright]{report}
+\documentclass[11pt,a4paper,twoside,openany]{report}
 
 % --- Langue et encodage ---
 \usepackage{fontspec}
@@ -39,6 +39,8 @@
 \usepackage{longtable}
 \usepackage{caption}
 \usepackage{chngcntr}
+\usepackage{csquotes}
+
 \counterwithin{figure}{chapter}
 \counterwithin{table}{chapter}
 \usepackage{titlesec}
@@ -79,10 +81,31 @@
   style=apa,
   sorting=nyt,
   sortcites=true,
-  language=french
+  language=french,
+  uniquename=false
 ]{biblatex}
+
 \DeclareLanguageMapping{french}{french-apa}
 \addbibresource{references.bib}
+
+% Noms d'auteurs : rétablir le formatage neutre (sans # pour éviter les soucis de doublement)
+\makeatletter
+\DefineBibliographyExtras{french}{%
+  \let\mkbibnamefamily\@firstofone
+  \let\mkbibnamegiven\@firstofone
+  \let\mkbibnameprefix\@firstofone
+  \let\mkbibnamesuffix\@firstofone
+}
+\makeatother
+
+% Filet de sécurité (s'exécute encore plus tard)
+\AtBeginBibliography{%
+  \renewcommand*{\mkbibnamefamily}[1]{#1}%
+  \renewcommand*{\mkbibnamegiven}[1]{#1}%
+}
+\AtEveryCite{%
+  \renewcommand*{\mkbibnamefamily}[1]{#1}%
+}
 
 % --- Commandes pratiques ---
 \newcommand{\aCompleter}{\textit{[À compléter]}}
@@ -91,11 +114,10 @@
   \chapter*{ANNEXE #1 -- #2}
   \addcontentsline{toc}{chapter}{Annexe #1 -- #2}
 }
-
-% modification du titre de la table des matières:
-\renewcommand{\contentsname}{Sommaire}
+% \renewcommand{\contentsname}{Sommaire}
 
 \begin{document}
+
 
 % =====================================================================
 % PAGE DE GARDE - modèle inspiré de l'annexe I du guide IFMR
@@ -139,7 +161,10 @@
 \chapter*{Remerciements}
 % Ne pas rédiger ici dans la trame.
 
+\begingroup
+\renewcommand{\contentsname}{Sommaire}
 \tableofcontents
+\endgroup
 
 % =====================================================================
 % CORPS DU MEMOIRE - pagination arabe à partir de l'introduction
@@ -155,36 +180,12 @@
 \chapter*{Introduction}
 \addcontentsline{toc}{chapter}{Introduction}
 
-\section*{Situation d'appel}
-\addcontentsline{toc}{section}{Situation d'appel}
-% Présentation de la situation à l'origine du questionnement.
-% Observations relatives à la distance corporelle, à la communication
-% non verbale et à la rencontre thérapeutique.
-
-\section*{Choix et délimitation du thème}
-\addcontentsline{toc}{section}{Choix et délimitation du thème}
-% Présentation du thème retenu et de son intérêt pour la psychomotricité.
-% Délimitation du sujet : adultes ayant un parcours migratoire,
-% relation thérapeutique et ajustement proxémique.
-
-\section*{Question de départ et phase exploratoire}
-\addcontentsline{toc}{section}{Question de départ et phase exploratoire}
-% Formulation de la question de départ.
-% Premières recherches bibliographiques.
-% Présentation des entretiens exploratoires éventuels.
-% Évolution du questionnement à partir des lectures et des échanges.
-
-\section*{Problématique de recherche}
-\addcontentsline{toc}{section}{Problématique de recherche}
-% Présentation du cheminement ayant conduit à la problématique.
-% Formulation de la question de recherche définitive.
-
-\section*{Objectifs de la recherche}
-\addcontentsline{toc}{section}{Objectifs de la recherche}
-% Présentation de l'objectif principal et des objectifs secondaires.
-
-\section*{Annonce du plan}
-\addcontentsline{toc}{section}{Annonce du plan}
+%Situation d'appel
+%Choix et délimitation du thème
+%Question de départ et phase exploratoire
+%Problématique de recherche
+%Objectifs de la recherche
+%Annonce du plan
 
 
 % =====================================================================
@@ -195,7 +196,29 @@
 
 \section{Culture, normes culturelles et parcours migratoire à l'âge adulte}
 
-\subsection{Définir la culture et les normes culturelles}
+\subsection{La culture et les normes culturelles}
+
+% Choc culturel : Cohen-Emerique, M. (2016). Le choc culturel : révélateur des difficultés des travailleurs sociaux intervenant en milieu de migrants et réfugiés. Les Politiques Sociales, 3-4(2), 76-87. https://doi.org/10.3917/lps.163.0076. 
+
+
+% Abdallah-Pretceille, M. et Pretceille, M.-A. (2023). L'Éducation interculturelle. (6e éd.). Presses Universitaires de France. https://doi-org.scd1.univ-fcomte.fr/10.3917/puf.pretc.2023.06. 
+% Abdallah-Pretceille, M. et Pretceille, M.-A. (2023). L'Éducation interculturelle. (6e éd.). Presses Universitaires de France. https://doi.org/10.3917/puf.pretc.2023.06. 
+
+% Anthropologie → à explorer : https://www.britannica.com/science/cultural-anthropology 
+
+% Lipiansky, E.-M. (2015). La Communication interculturelle. Les Belles lettres. https://doi-org.scd1.univ-fcomte.fr/10.3917/lbl.lipia.2015.01.
+
+% Sous la direction d' Heine, A. et Licata, L. (dir.) (2019). La psychologie interculturelle en pratiques. Mardaga. https://doi-org.scd1.univ-fcomte.fr/10.3917/mard.heine.2019.01. 
+
+% Rive, J. et Roger, A. (2014). XX. Edward T. Hall. La communication interculturelle. Dans U. Mayrhofer Les Grands Auteurs en Management International (p. 375-390). EMS Éditions. https://doi-org.scd1.univ-fcomte.fr/10.3917/ems.mayrh.2014.01.0375. 
+
+
+Dans le langage courant, la culture désigne généralement l'ensemble des connaissances,
+des références intellectuelles et artistiques ainsi que du patrimoine d'un peuple ou
+d'une société. Elle est notamment associée à la littérature, aux arts, aux sciences
+et aux traditions. C'est dans ce sens que l'on parle de \enquote{favoriser l'accès à la culture}
+\parencite{academie2024culture}.
+
 
 La culture peut être définie de plusieurs manières selon les disciplines.
 
@@ -223,7 +246,9 @@ l'organisation de la vie collective et influencent les façons de penser, de per
 des individus. Elle constitue un cadre de référence qui se construit et se transmet socialement,
 tout en évoluant au fil du temps et des expériences individuelles.
 
-
+%TODO justifier pq les définitions choisies m'intéressent dans le cadre de mon mémoire
+%TODO rajouter des références sur la culture et les normes culturelles (livres, articles, etc.)
+%TODO rajouter des précisions sur les normes culturelles : ce sont des règles implicites ou explicites qui guident le comportement des individus au sein d'une société. Elles peuvent concerner différents aspects de la vie sociale, tels que les relations interpersonnelles, les rôles sociaux, les valeurs et les croyances. Les normes culturelles varient d'une société à l'autre et peuvent évoluer au fil du temps.
 
 \subsection{Diversité des trajectoires migratoires et expériences de migration}
 
@@ -248,6 +273,7 @@ se combiner au cours d'un même parcours.
 En France, les trajectoires migratoires se sont diversifiées au fil du temps, en fonction des
 évolutions économiques, politiques et sociales. 
 
+% TODO fact check le XXe siece
 Par exemple, une partie importante de l'immigration du XXe siècle était liée aux besoins de main-d'œuvre. Ces
 migrations concernaient principalement des personnes venues travailler en France, parfois avec
 l'intention initiale de retourner dans leur pays d'origine. Cependant, avec le temps, une partie de
@@ -277,8 +303,9 @@ culturelles qui ne correspondent pas à celles de leur pays d'origine.
 
 Ces différences concernent les relations sociales,
 les rapports entre les femmes et les hommes, la place de la religion dans l'espace public, ou encore
-les manières de communiquer et d'exprimer ses émotions. Elles peuvent compliquer l'adaptation à la 
-société française. 
+les manières de communiquer et d'exprimer ses émotions. Elles peuvent également concerner le rapport
+à l'espace et la distance physique entre les individus, qui varient selon les références culturelles
+\parencite{rive2014xx}. Ces différences peuvent compliquer l'adaptation à la société française.
 
 À ces différences peuvent s'ajouter d'autres difficultés, telles que la maîtrise de la langue
 française, la compréhension des démarches administratives, l'accès à l'emploi et au logement ou
@@ -292,63 +319,120 @@ d'intégration.
 
 \subsection{Acculturation}
 
-% définition interculturel transculturalité et multi culturalité + 
+Avant d'aborder le processus d'acculturation, il convient de la distinguer de l'interculturalité.
 
-\subsection{Représentations du corps, de l'intimité et du soin selon les contextes}
+L'interculturalité désigne les interactions et les échanges entre des personnes ayant des références
+culturelles différentes pouvant donner lieu à des adaptations, voire des incompréhensions.
 
-% définir 
+% todo source : 
+% ???? Berry, J. W. (2005). Acculturation: Living successfully in two cultures. International Journal of Intercultural Relations, 29(6), 697-712.
+
+De même l'acculturation désigne des rencontres entre cultures, mais décrit plus précisément les
+transformations qui peuvent survenir chez un individu ou un groupe à la suite d'un contact prolongé
+avec une culture différente de la sienne.
+
+\subsubsection{Définition et processus d'acculturation}
+
+Lors de son arrivée dans un pays étranger, la personne migrante peut être amenée à
+s'approprier de nouvelles normes culturelles et sociales de la société
+d'accueil. Ce processus est appelé acculturation. Il peut concerner différents aspects
+de la vie quotidienne, tels que les pratiques sociales, les modes de communication,
+les valeurs ou encore les représentations. Il ne signifie pas nécessairement
+l'abandon de la culture d'origine, mais peut conduire à une évolution des pratiques
+culturelles de l'individu. L'acculturation varie ainsi selon les
+expériences personnelles, le parcours migratoire et les relations entretenues avec
+la société d'accueil.
+
+\subsubsection{Acculturation du psychomotricien}
+
+Lors d'un examen psychomoteur, le praticien peut être amené à rencontrer des personnes
+issues de cultures différentes de la sienne. Dans ce contexte, le psychomotricien lui aussi,
+peut être amené à adapter sa pratique aux références culturelles de la personne.
+Cette adaptation, parfois inconsciente, peut notamment concerner
+le rapport au corps, au toucher, à la pudeur, à la communication ou à l'expression
+des émotions. 
+
+
+\subsection{Représentations du corps, de l'intimité et du soin selon les cultures}
+
+Le rapport au corps varie selon les sociétés et les représentations culturelles qui leur sont
+propres. Comme le souligne \textcite{lebreton2011images}, le corps ne résume pas uniquement 
+à son anatomie et ses fonctions physiologiques, mais est aussi une construction
+symbolique qui prend sens dans un contexte social et culturel. Les conceptions du corps sont ainsi
+liées à une vision du monde et à une certaine définition de la personne. L'auteur distingue
+notamment les conceptions individualistes, dans lesquelles le corps est comme une frontière
+délimitant les individus, des définitions communautaires, dans lesquelles la
+personne est liée à son groupe social. Ces différences montrent
+que le rapport au corps ne peut être considéré d'une seule façon. Elles invitent ainsi à prendre en
+compte la diversité des représentations corporelles dans la relation thérapeutique, notamment
+lorsque le professionnel et la personne accompagnée ne partagent pas les mêmes références
+culturelles \parencite{lebreton2011images}.
+
+\parencite{busschaert2012chapitre}
 
 % \subsection{Éviter les généralisations et l'essentialisation des cultures} ?
 
 
 \section{La relation thérapeutique en psychomotricité auprès de l'adulte}
 
-\subsection{Cadre et spécificités du soin psychomoteur chez l'adulte}
+% \subsection{Cadre et spécificités du soin psychomoteur chez l'adulte}
 
-\subsection{Corps, vécu corporel et engagement dans la relation}
+% \subsection{Corps, vécu corporel et engagement dans la relation}
 
-\subsection{Le toucher thérapeutique, le regard et l'exposition du corps}
+% \subsection{Le toucher thérapeutique, le regard et l'exposition du corps}
 
-\subsection{Alliance thérapeutique, confiance et sécurité relationnelle}
+% \subsection{Alliance thérapeutique, confiance et sécurité relationnelle}
 
-\subsection{La place du psychomotricien : posture professionnelle et réflexivité}
+% \subsection{La place du psychomotricien : posture professionnelle et réflexivité}
 
 
 \section{Communication non verbale et proxémie dans la rencontre thérapeutique}
 
-\subsection{Définition et composantes de la communication non verbale}
+% \subsection{Définition et composantes de la communication non verbale}
 
-\subsection{La proxémie : distances interpersonnelles et organisation de l'espace}
+% \subsection{La proxémie : distances interpersonnelles et organisation de l'espace}
 
-\subsection{Distance, orientation corporelle, regard, gestes et toucher}
+% Hall, E. T. La dimension cachée./proxemics
 
-\subsection{Normes culturelles, variations individuelles et perception de la distance}
+% Corraze les CNV et les comportements → Ross Line. Jacques Corraze. Les communications non-verbales, 1980.. In: Communication Information, volume 4 n°1,1981. pp. 159-161.  
 
-\subsection{Lorsque la langue limite la communication verbale}
+% Prayez et savatofski le toucher apprivoisé
+% Anzieu le moi peau 1995
 
-\subsection{Les malentendus possibles et leurs effets sur la relation de soin}
+
+% « Discipline scientifique qui étudie l'organisation signifiante de l'espace des différentes espèces animales et notamment de l'espèce humaine » (Parlebas 1981). Proxémie animale, humaine. Il est surprenant que les spécialistes de l'éthologie et de la proxémie (sciences qui traitent des problèmes du « territoire de chacun ») n'aient pas songé que le bruit, associé aux autres nuisances physiques et intellectuelles de la ville moderne, constitue un des facteurs déterminants de la propension des citadins à perpétuer une inutile agressivité (A. Alexandre J.-Ph. Barde, Le Temps du bruit, 1973, p. 35). 
+% https://www.cnrtl.fr/definition/prox%C3%A9mie/nom 
+
+
+% \subsection{Distance, orientation corporelle, regard, gestes et toucher}
+
+% \subsection{Normes culturelles, variations individuelles et perception de la distance}
+
+% \subsection{Lorsque la langue limite la communication verbale}
+
+% \subsection{Les malentendus possibles et leurs effets sur la relation de soin}
 
 
 \section{L'ajustement du psychomotricien dans la relation thérapeutique}
 
-\subsection{Repérer les besoins, limites et préférences de la personne}
+% \subsection{Repérer les besoins, limites et préférences de la personne}
 
-\subsection{Ajuster la distance corporelle et la manière d'entrer en relation}
+% \subsection{Ajuster la distance corporelle et la manière d'entrer en relation}
 
-\subsection{S'appuyer sur la communication non verbale sans surinterpréter}
+% \subsection{S'appuyer sur la communication non verbale sans surinterpréter}
 
-\subsection{Consentement, intimité, respect et sécurité du patient}
+% \subsection{Consentement, intimité, respect et sécurité du patient}
 
-\subsection{Trouver un équilibre entre adaptation et maintien du cadre thérapeutique}
+% \subsection{Trouver un équilibre entre adaptation et maintien du cadre thérapeutique}
 
 
 \section{Synthèse du cadre théorique}
 
-\subsection{Mise en relation des concepts abordés}
+% \subsection{Mise en relation des concepts abordés}
 
-\subsection{Apports et limites des connaissances théoriques au regard de la problématique}
+% \subsection{Apports et limites des connaissances théoriques au regard de la problématique}
 
-\subsection{Émergence de pistes de recherche et de questionnements}
+% \subsection{Émergence de pistes de recherche et de questionnements}
 
 
 % =====================================================================
@@ -359,68 +443,68 @@ d'intégration.
 
 \section{Choix de la démarche méthodologique}
 
-\subsection{Présentation de la démarche inductive}
+% \subsection{Présentation de la démarche inductive}
 
-\subsection{Justification du choix méthodologique au regard de la problématique}
+% \subsection{Justification du choix méthodologique au regard de la problématique}
 
-\subsection{Positionnement du chercheur et posture réflexive}
+% \subsection{Positionnement du chercheur et posture réflexive}
 
 
 \section{Population ciblée}
 
-\subsection{Présentation et justification de la population retenue}
+% \subsection{Présentation et justification de la population retenue}
 
-\subsection{Critères d'inclusion}
+% \subsection{Critères d'inclusion}
 
-\subsection{Critères de non-inclusion ou d'exclusion}
+% \subsection{Critères de non-inclusion ou d'exclusion}
 
-\subsection{Modalités de recrutement et contexte de rencontre}
+% \subsection{Modalités de recrutement et contexte de rencontre}
 
-\subsection{Précautions concernant la diversité des parcours et des références culturelles}
+% \subsection{Précautions concernant la diversité des parcours et des références culturelles}
 
 
 \section{Construction de l'outil de recueil des données}
 
-\subsection{Présentation de l'outil retenu : entretiens, questionnaire ou autre}
+% \subsection{Présentation de l'outil retenu : entretiens, questionnaire ou autre}
 
-\subsection{Justification du choix de l'outil au regard de la problématique}
+% \subsection{Justification du choix de l'outil au regard de la problématique}
 
-\subsection{Construction de l'outil à partir du cadre théorique}
+% \subsection{Construction de l'outil à partir du cadre théorique}
 
-\subsection{Axes explorés et formulation des questions}
+% \subsection{Axes explorés et formulation des questions}
 
-\subsection{Modalités de passation et de recueil des données}
+% \subsection{Modalités de passation et de recueil des données}
 
 
 \section{Déroulement de la recherche}
 
-\subsection{Présentation du terrain et des conditions de réalisation}
+% \subsection{Présentation du terrain et des conditions de réalisation}
 
-\subsection{Étapes de la procédure}
+% \subsection{Étapes de la procédure}
 
-\subsection{Modalités de retranscription et de conservation des données}
+% \subsection{Modalités de retranscription et de conservation des données}
 
 
 \section{Considérations éthiques et réglementaires}
 
-\subsection{Information des participants et consentement éclairé}
+% \subsection{Information des participants et consentement éclairé}
 
-\subsection{Anonymisation et confidentialité des données}
+% \subsection{Anonymisation et confidentialité des données}
 
-\subsection{Respect du secret professionnel et protection des données}
+% \subsection{Respect du secret professionnel et protection des données}
 
-\subsection{Limites et précautions éthiques de la démarche}
+% \subsection{Limites et précautions éthiques de la démarche}
 
 
 \section{Méthode d'analyse des données}
 
-\subsection{Présentation de la méthode d'analyse retenue}
+% \subsection{Présentation de la méthode d'analyse retenue}
 
-\subsection{Analyse thématique et identification des éléments récurrents}
+% \subsection{Analyse thématique et identification des éléments récurrents}
 
-\subsection{Construction progressive des catégories d'analyse}
+% \subsection{Construction progressive des catégories d'analyse}
 
-\subsection{Mise en perspective des éléments recueillis avec le cadre théorique}
+% \subsection{Mise en perspective des éléments recueillis avec le cadre théorique}
 
 
 % =====================================================================
@@ -451,42 +535,42 @@ d'intégration.
 
 \section{Mise en perspective des résultats avec le cadre théorique}
 
-\subsection{Perception de la distance corporelle et singularité des parcours individuels}
+% \subsection{Perception de la distance corporelle et singularité des parcours individuels}
 
-\subsection{Proxémie et construction de la relation thérapeutique}
+% \subsection{Proxémie et construction de la relation thérapeutique}
 
-\subsection{Communication non verbale et compréhension mutuelle}
+% \subsection{Communication non verbale et compréhension mutuelle}
 
-\subsection{Ajustement de la posture professionnelle et maintien du cadre de soin}
+% \subsection{Ajustement de la posture professionnelle et maintien du cadre de soin}
 
 
 \section{Analyse des pistes de recherche émergentes}
 
-\subsection{Convergences et divergences entre les données recueillies et la littérature}
+% \subsection{Convergences et divergences entre les données recueillies et la littérature}
 
-\subsection{Questionnements soulevés par les résultats}
+% \subsection{Questionnements soulevés par les résultats}
 
-\subsection{Pistes de compréhension et hypothèses émergentes}
+% \subsection{Pistes de compréhension et hypothèses émergentes}
 
 
 \section{Apports pour la pratique psychomotrice}
 
-\subsection{Prise en compte de la singularité des personnes accompagnées}
+% \subsection{Prise en compte de la singularité des personnes accompagnées}
 
-\subsection{Adaptation de la posture et de la communication du psychomotricien}
+% \subsection{Adaptation de la posture et de la communication du psychomotricien}
 
-\subsection{Enjeux de la rencontre thérapeutique dans un contexte interculturel}
+% \subsection{Enjeux de la rencontre thérapeutique dans un contexte interculturel}
 
 
 \section{Limites de la recherche}
 
-\subsection{Limites liées à la population et au recrutement}
+% \subsection{Limites liées à la population et au recrutement}
 
-\subsection{Limites liées à l'outil et au recueil des données}
+% \subsection{Limites liées à l'outil et au recueil des données}
 
-\subsection{Biais possibles et positionnement du chercheur}
+% \subsection{Biais possibles et positionnement du chercheur}
 
-\subsection{Limites des connaissances théoriques disponibles}
+% \subsection{Limites des connaissances théoriques disponibles}
 
 
 \section{Perspectives et pistes d'approfondissement}
@@ -517,9 +601,6 @@ d'intégration.
 \addcontentsline{toc}{chapter}{Bibliographie}
 \printbibliography[heading=none]
 
-\chapter*{Glossaire}
-\addcontentsline{toc}{chapter}{Glossaire}
-
 \begin{description}
     \item[CNV] \aCompleter
     \item[Proxémie] \aCompleter
@@ -531,21 +612,21 @@ d'intégration.
 % ANNEXES
 % =====================================================================
 
-\clearpage
-\annexe{I}{Document d'information et formulaire de consentement}
-\aCompleter
+% \clearpage
+% \annexe{I}{Document d'information et formulaire de consentement}
+% \aCompleter
 
-\clearpage
-\annexe{II}{Guide d'entretien ou questionnaire}
-\aCompleter
+% \clearpage
+% \annexe{II}{Guide d'entretien ou questionnaire}
+% \aCompleter
 
-\clearpage
-\annexe{III}{Grille d'analyse ou grille d'observation}
-\aCompleter
+% \clearpage
+% \annexe{III}{Grille d'analyse ou grille d'observation}
+% \aCompleter
 
-\clearpage
-\annexe{IV}{Documents complémentaires}
-\aCompleter
+% \clearpage
+% \annexe{IV}{Documents complémentaires}
+% \aCompleter
 
 
 % =====================================================================
